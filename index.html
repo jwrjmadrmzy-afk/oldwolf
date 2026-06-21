@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Old Wolf - Web Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات عامة */
+        :root {
+            --primary-color: #f9a826; /* لون برتقالي/ذهبي يعطي طابع احترافي وقوي */
+            --bg-color: #1a1a2e; /* خلفية داكنة شيك جداً */
+            --box-bg: #16213e; /* لون مربعات المميزات */
+            --text-light: #e94560;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--white);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* تنسيق الهيدر واسم البراند */
+        header {
+            margin-bottom: 40px;
+        }
+
+        h1.brand-title {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin: 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .developer-name {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            margin-top: 5px;
+        }
+
+        /* تنسيق الصورة */
+        .brand-image {
+            width: 250px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            margin: 20px 0;
+            border: 2px solid var(--primary-color);
+        }
+
+        /* تنسيق الفقرة الافتتاحية */
+        .intro-text {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 20px auto;
+            color: #d1d1d1;
+        }
+
+        /* قسم لماذا نحن */
+        .features-section {
+            margin: 50px 0;
+        }
+
+        .features-section h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        /* شبكة المربعات (Grid) */
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* تصميم المربع الخاص بكل ميزة */
+        .feature-box {
+            background-color: var(--box-bg);
+            padding: 20px 30px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-bottom: 3px solid var(--primary-color);
+            background-color: #1f2e54;
+        }
+
+        /* قسم التواصل والزر */
+        .cta-section {
+            background-color: var(--box-bg);
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 60px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .cta-section h3 {
+            font-size: 2rem;
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+        /* تصميم زر الرابط */
+        .btn-link {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-link:hover {
+            background-color: #e0961f;
+            transform: scale(1.05);
+        }
+
+        /* زر تشغيل القراءة الصوتية */
+        .voice-btn {
+            background-color: #333;
+            color: #fff;
+            border: 1px solid var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        .voice-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <h1 class="brand-title">Old Wolf</h1>
+            <div class="developer-name">علامة تجارية خاصة بمطور الويب: جورج عماد رمزي</div>
+        </header>
+
+        <img src="imh.jpeg" alt="Old Wolf Logo" class="brand-image">
+
+        <div>
+            <button class="voice-btn" onclick="playVoiceGreeting()">🔊 استمع للمقدمة (قراءة اصطناعية)</button>
+            <audio id="ai-voice" src="your-audio-file.mp3"></audio> 
+        </div>
+
+        <p class="intro-text">
+            مرحبًا بك في Old Wolf نحن براند للبرمجة متخصصة في تصميم المواقع وتطوير الحلول الرقمية الحديثة لمساعدة الأفراد والشركات على تحقيق أهدافهم.
+        </p>
+
+        <section class="features-section">
+            <h2>لماذا Old Wolf؟</h2>
+            <div class="features-grid">
+                <div class="feature-box">✅ تصميم احترافي</div>
+                <div class="feature-box">✅ سرعة وأداء عالي</div>
+                <div class="feature-box">✅ أمان وموثوقية</div>
+                <div class="feature-box">✅ دعم فني مستمر</div>
+                <div class="feature-box">✅ أسعار مناسبة</div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h3>تواصل معنا</h3>
+            <p>هل لديك فكرة مشروع؟ يسعدنا مساعدتك في تحويلها إلى واقع.</p>
+            <a href="sevices.html" class="btn-link">خدمات الشركة - اضغط هنا</a>
+        </section>
+
+    </div>
+
+    <script>
+        // هنا قمنا بتعريف متغير الصوت كما طلبت
+        const voiceAudio = document.getElementById('ai-voice');
+
+        function playVoiceGreeting() {
+            // هذه الدالة تقوم بتشغيل الملف الصوتي عند الضغط على الزر
+            if (voiceAudio.src.includes("your-audio-file.mp3")) {
+                alert("يرجى ربط مسار ملف الصوت الحقيقي في كود الـ HTML أولاً.");
+            } else {
+                voiceAudio.play();
+            }
+        }
+    </script>
+</body>
+</html>
